@@ -2,14 +2,28 @@
 import Base from "@/layouts/base.astro";
 import AsciiField from "@/components/ascii-field.astro";
 import ThemeToggle from "@/components/theme-toggle.astro";
+import { getRepoStats } from "@/lib/github-stats";
 
-const projects = [
+const deemixStats = await getRepoStats("bambanah/deemix", { container: true });
+
+type Project = {
+	name: string;
+	url: string;
+	what: string;
+	stack: string;
+	repo: string;
+	status?: string;
+	stars?: string;
+	downloads?: string;
+};
+
+const projects: Project[] = [
 	{
 		name: "Deemix",
 		url: "https://github.com/bambanah/deemix",
 		what: "Maintainer of the revived Deemix monorepo: SDK, core library, web UI and Electron app.",
 		stack: "TypeScript, Vue, Express, Electron, Docker",
-		status: "OSS 1.3k ★",
+		...deemixStats,
 		repo: "bambanah/deemix",
 	},
 	{
@@ -78,7 +92,8 @@ const leader =
 		<p class="text-lg leading-relaxed">
 			I lead engineering at Propel Health AI, shipping product across
 			TypeScript, Python and GCP. Outside work I build small, useful software
-			for real people, and I maintain an open-source project with 1.3k stars.
+			for real people, and I maintain an open-source project
+			{deemixStats.stars && ` with ${deemixStats.stars} stars`}.
 		</p>
 
 		<h2 class={h2}>Projects</h2>
@@ -90,7 +105,50 @@ const leader =
 							{project.name}
 						</a>
 						<span class={leader} />
-						<span class="text-sm">{project.status}</span>
+						<span class="text-sm flex gap-2">
+							{project.status}
+							{project.stars && (
+								<>
+									<span class="inline-flex items-baseline gap-1">
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											width="24"
+											height="24"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											class="size-[1em] self-center"
+										>
+											<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
+										</svg>
+										{project.stars}
+									</span>
+								</>
+							)}
+							{project.downloads && (
+								<span class="inline-flex items-baseline gap-1">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										class="size-[1em] self-center"
+										aria-label="downloads"
+									>
+										<path d="M12 15V3" />
+										<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+										<path d="m7 10 5 5 5-5" />
+									</svg>
+									{project.downloads}
+								</span>
+							)}
+						</span>
 					</div>
 					<p class="mt-1 text-sm">{project.what}</p>
 					<p class="text-xs opacity-60">
