@@ -17,6 +17,7 @@
 	let pointerY = -1e4;
 	let visible = true;
 	let lastFrame = 0;
+	const ripples: { x: number; y: number; start: number }[] = [];
 
 	const measure = () => {
 		const probe = document.createElement("span");
@@ -32,8 +33,18 @@
 	const render = (time: number) => {
 		const t = time * 0.0006;
 		const rect = field.getBoundingClientRect();
-		const rippleX = pointerX - rect.left;
-		const rippleY = pointerY - rect.top;
+		const hoverX = pointerX - rect.left;
+		const hoverY = pointerY - rect.top;
+		while (ripples.length && time - ripples[0].start > 2500) ripples.shift();
+		const active = ripples.map((r) => {
+			const age = (time - r.start) / 1000;
+			return {
+				x: r.x,
+				y: r.y,
+				radius: age * 420,
+				amp: 2.8 * Math.exp(-age * 1.6),
+			};
+		});
 
 		let text = "";
 		for (let y = 0; y < rows; y++) {
@@ -44,10 +55,18 @@
 					Math.sin(nx * 7 + t * 2) +
 					Math.sin(ny * 5 - t * 1.4) +
 					Math.sin((nx + ny * 1.6) * 6 + t);
-				const dx = x * charWidth - rippleX;
-				const dy = y * lineHeight - rippleY;
-				const d = Math.sqrt(dx * dx + dy * dy);
-				v += 2.4 * Math.exp(-d / 140) * Math.sin(d / 12 - t * 9);
+				const px = x * charWidth;
+				const py = y * lineHeight;
+				const hx = px - hoverX;
+				const hy = py - hoverY;
+				v += 0.7 * Math.exp(-(hx * hx + hy * hy) / 5000);
+				for (const r of active) {
+					const rx = px - r.x;
+					const ry = py - r.y;
+					const ring = Math.sqrt(rx * rx + ry * ry) - r.radius;
+					if (ring > 90 || ring < -90) continue;
+					v += r.amp * Math.exp(-(ring * ring) / 1600) * Math.cos(ring / 9);
+				}
 				text +=
 					ramp[
 						Math.max(
@@ -84,6 +103,15 @@
 		addEventListener("pointermove", (e) => {
 			pointerX = e.clientX;
 			pointerY = e.clientY;
+		});
+		field.addEventListener("pointerdown", (e) => {
+			const rect = field.getBoundingClientRect();
+			ripples.push({
+				x: e.clientX - rect.left,
+				y: e.clientY - rect.top,
+				start: performance.now(),
+			});
+			if (ripples.length > 6) ripples.shift();
 		});
 		const reset = () => {
 			pointerX = -1e4;
