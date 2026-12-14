@@ -1,5 +1,6 @@
 {
 	"name": "lachie.xyz",
+	"private": true,
 	"type": "module",
 	"scripts": {
 		"dev": "astro dev",
