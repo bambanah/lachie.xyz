@@ -12,7 +12,7 @@
 }
 
 @theme {
-	--font-mono: "Monaspace Neon", ui-monospace, monospace;
+	--font-mono: "JetBrains Mono", ui-monospace, monospace;
 	--font-serif: "PT Serif", "Times New Roman", Times, serif;
 }
 
