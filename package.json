@@ -13,6 +13,8 @@
 		"prepare": "husky"
 	},
 	"dependencies": {
+		"@fontsource/monaspace-neon": "5.3.1",
+		"@fontsource/pt-serif": "5.3.1",
 		"@tailwindcss/vite": "4.3.5",
 		"astro": "7.5.1",
 		"tailwindcss": "4.3.5"

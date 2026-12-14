@@ -1,4 +1,7 @@
 ---
+import "@fontsource/monaspace-neon/400.css";
+import "@fontsource/monaspace-neon/700.css";
+import "@fontsource/pt-serif/700.css";
 import "@/styles/global.css";
 
 interface Props {
@@ -26,12 +29,6 @@ const { title, description } = Astro.props;
 					document.documentElement.dataset.theme = t;
 			} catch {}
 		</script>
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
-			rel="stylesheet"
-		/>
 	</head>
 	<body>
 		<slot />
