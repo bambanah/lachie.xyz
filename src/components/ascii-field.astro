@@ -1,13 +1,13 @@
 <pre
 	data-ascii-field
 	aria-hidden="true"
-	class="absolute inset-0 m-0 overflow-hidden text-[12px] leading-[12px] text-fg/35 select-none"
+	class="absolute inset-0 m-0 overflow-hidden text-[12px] leading-3 text-fg/35 select-none"
 ></pre>
 
 <script>
 	const field = document.querySelector<HTMLElement>("[data-ascii-field]")!;
 	const ramp = "     ..··::-=+*#";
-	const lineHeight = 12;
+	let lineHeight = 12;
 	const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 	let cols = 0;
@@ -23,6 +23,7 @@
 		probe.textContent = "M".repeat(50);
 		field.appendChild(probe);
 		charWidth = probe.getBoundingClientRect().width / 50 || charWidth;
+		lineHeight = parseFloat(getComputedStyle(field).lineHeight) || lineHeight;
 		probe.remove();
 		cols = Math.ceil(field.clientWidth / charWidth);
 		rows = Math.ceil(field.clientHeight / lineHeight);
