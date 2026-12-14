@@ -68,7 +68,7 @@ const previously = [
 
 const h2 = "mt-14 mb-3 text-xs tracking-[0.08em] uppercase opacity-70";
 const leader =
-	"mx-2 flex-1 -translate-y-[0.3em] border-b border-dotted border-fg/50";
+	"mx-2 flex-1 -translate-y-[0.25em] border-b border-dotted border-fg/50";
 ---
 
 <Base
@@ -78,7 +78,7 @@ const leader =
 	<header class="relative h-[65dvh] min-h-80 overflow-hidden border-b border-fg">
 		<AsciiField />
 		<div class="pointer-events-none relative flex h-full flex-col justify-end gap-2 p-4 sm:p-8">
-			<h1 class="w-fit bg-bg px-2 font-serif text-[clamp(52px,10vw,132px)] leading-[0.95] font-bold">
+			<h1 class="w-fit bg-bg px-2 font-serif text-[clamp(52px,10vw,120px)] leading-[0.95] font-bold">
 				Lachie Hughes
 			</h1>
 			<p class="pointer-events-auto w-fit bg-bg px-2 py-1">
@@ -89,11 +89,15 @@ const leader =
 	</header>
 
 	<main class="mx-auto max-w-180 px-4 pt-12 pb-24">
-		<p class="text-lg leading-relaxed">
-			I lead engineering at Propel Health AI, shipping product across
-			TypeScript, Python and GCP. Outside work I build small, useful software
-			for real people, and I maintain an open-source project
-			{deemixStats.stars && ` with ${deemixStats.stars} stars`}.
+		<p class="leading-relaxed">
+			I lead engineering at{" "}
+			<a href="https://propelhealth.ai/">Propel Health AI</a>, shipping product
+			across TypeScript, Python and GCP.
+		</p>
+		<p class="leading-relaxed mt-2">
+			Outside work I build software for the people in my life, and maintain an
+			open-source project
+			{deemixStats.downloads && ` with ${deemixStats.downloads}+ downloads`}.
 		</p>
 
 		<h2 class={h2}>Projects</h2>
@@ -108,25 +112,23 @@ const leader =
 						<span class="text-sm flex gap-2">
 							{project.status}
 							{project.stars && (
-								<>
-									<span class="inline-flex items-baseline gap-1">
-										<svg
-											xmlns="http://www.w3.org/2000/svg"
-											width="24"
-											height="24"
-											viewBox="0 0 24 24"
-											fill="none"
-											stroke="currentColor"
-											stroke-width="2"
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											class="size-[1em] self-center"
-										>
-											<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
-										</svg>
-										{project.stars}
-									</span>
-								</>
+								<span class="inline-flex items-baseline gap-1">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										width="24"
+										height="24"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										class="size-[1em] self-center"
+									>
+										<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
+									</svg>
+									{project.stars}
+								</span>
 							)}
 							{project.downloads && (
 								<span class="inline-flex items-baseline gap-1">
@@ -175,7 +177,7 @@ const leader =
 			<a href="https://linkedin.com/in/lachlan-underhill-7476681a0/">
 				linkedin
 			</a>
-			<span>
+			<span class="ml-auto">
 				[<ThemeToggle />]
 			</span>
 		</p>
