@@ -1,7 +1,7 @@
 <pre
 	data-ascii-field
 	aria-hidden="true"
-	class="absolute inset-0 m-0 overflow-hidden text-[12px] leading-3 text-fg/35 select-none"
+	class="absolute inset-0 m-0 overflow-hidden text-[12px] leading-3 text-fg/35 touch-none select-none [-webkit-touch-callout:none]"
 ></pre>
 
 <script>
@@ -17,7 +17,55 @@
 	let pointerY = -1e4;
 	let visible = true;
 	let lastFrame = 0;
-	const ripples: { x: number; y: number; start: number }[] = [];
+	type Ripple = {
+		x: number;
+		y: number;
+		start: number;
+		amp: number;
+		speed: number;
+		decay: number;
+		width: number;
+		wavelength: number;
+		life: number;
+	};
+	let ripples: Ripple[] = [];
+	const wakeSpacing = 14;
+	let drag: {
+		id: number;
+		x: number;
+		y: number;
+		time: number;
+		moved: boolean;
+	} | null = null;
+
+	const splash = (x: number, y: number) => {
+		ripples.push({
+			x,
+			y,
+			start: performance.now(),
+			amp: 2.8,
+			speed: 420,
+			decay: 1.6,
+			width: 1600,
+			wavelength: 9,
+			life: 2500,
+		});
+	};
+
+	const wake = (x: number, y: number, velocity: number) => {
+		ripples.push({
+			x,
+			y,
+			start: performance.now(),
+			amp: 0.35 + Math.min(velocity, 2) * 0.55,
+			speed: 160,
+			decay: 2.4,
+			width: 260,
+			wavelength: 6,
+			life: 1400,
+		});
+		if (ripples.length > 200) ripples.shift();
+	};
 
 	const measure = () => {
 		const probe = document.createElement("span");
@@ -35,20 +83,26 @@
 		const rect = field.getBoundingClientRect();
 		const hoverX = pointerX - rect.left;
 		const hoverY = pointerY - rect.top;
-		while (ripples.length && time - ripples[0].start > 2500) ripples.shift();
+		ripples = ripples.filter((r) => time - r.start < r.life);
 		const active = ripples.map((r) => {
-			const age = (time - r.start) / 1000;
+			const age = Math.max(0, time - r.start) / 1000;
 			return {
 				x: r.x,
 				y: r.y,
-				radius: age * 420,
-				amp: 2.8 * Math.exp(-age * 1.6),
+				radius: age * r.speed,
+				amp: r.amp * Math.exp(-age * r.decay),
+				width: r.width,
+				wavelength: r.wavelength,
+				reach: Math.sqrt(r.width) * 2.25,
+				outer: age * r.speed + Math.sqrt(r.width) * 2.25,
 			};
 		});
 
 		let text = "";
 		for (let y = 0; y < rows; y++) {
 			const ny = y / rows;
+			const rowY = y * lineHeight;
+			const near = active.filter((r) => Math.abs(rowY - r.y) <= r.outer);
 			for (let x = 0; x < cols; x++) {
 				const nx = x / cols;
 				let v =
@@ -60,12 +114,16 @@
 				const hx = px - hoverX;
 				const hy = py - hoverY;
 				v += 0.7 * Math.exp(-(hx * hx + hy * hy) / 5000);
-				for (const r of active) {
+				for (const r of near) {
 					const rx = px - r.x;
+					if (rx > r.outer || rx < -r.outer) continue;
 					const ry = py - r.y;
 					const ring = Math.sqrt(rx * rx + ry * ry) - r.radius;
-					if (ring > 90 || ring < -90) continue;
-					v += r.amp * Math.exp(-(ring * ring) / 1600) * Math.cos(ring / 9);
+					if (ring > r.reach || ring < -r.reach) continue;
+					v +=
+						r.amp *
+						Math.exp(-(ring * ring) / r.width) *
+						Math.cos(ring / r.wavelength);
 				}
 				text +=
 					ramp[
@@ -106,13 +164,43 @@
 		});
 		field.addEventListener("pointerdown", (e) => {
 			const rect = field.getBoundingClientRect();
-			ripples.push({
-				x: e.clientX - rect.left,
-				y: e.clientY - rect.top,
-				start: performance.now(),
-			});
-			if (ripples.length > 6) ripples.shift();
+			const x = e.clientX - rect.left;
+			const y = e.clientY - rect.top;
+			drag = { id: e.pointerId, x, y, time: e.timeStamp, moved: false };
 		});
+		field.addEventListener("pointermove", (e) => {
+			if (!drag || e.pointerId !== drag.id) return;
+			const rect = field.getBoundingClientRect();
+			const x = e.clientX - rect.left;
+			const y = e.clientY - rect.top;
+			const dx = x - drag.x;
+			const dy = y - drag.y;
+			const distance = Math.hypot(dx, dy);
+			if (distance < wakeSpacing) return;
+			const velocity = distance / Math.max(e.timeStamp - drag.time, 8);
+			const steps = Math.floor(distance / wakeSpacing);
+			for (let i = 1; i <= steps; i++) {
+				const f = (i * wakeSpacing) / distance;
+				wake(drag.x + dx * f, drag.y + dy * f, velocity);
+			}
+			const f = (steps * wakeSpacing) / distance;
+			drag = {
+				id: drag.id,
+				x: drag.x + dx * f,
+				y: drag.y + dy * f,
+				time: e.timeStamp,
+				moved: true,
+			};
+		});
+		addEventListener("pointerup", (e) => {
+			if (!drag || e.pointerId !== drag.id) return;
+			if (!drag.moved) splash(drag.x, drag.y);
+			drag = null;
+		});
+		addEventListener("pointercancel", (e) => {
+			if (drag && e.pointerId === drag.id) drag = null;
+		});
+		field.addEventListener("contextmenu", (e) => e.preventDefault());
 		const reset = () => {
 			pointerX = -1e4;
 			pointerY = -1e4;
@@ -121,7 +209,10 @@
 			if (e.pointerType !== "mouse") reset();
 		});
 		document.documentElement.addEventListener("pointerleave", reset);
-		addEventListener("blur", reset);
+		addEventListener("blur", () => {
+			reset();
+			drag = null;
+		});
 		new IntersectionObserver(
 			([entry]) => (visible = entry.isIntersecting),
 		).observe(field);
