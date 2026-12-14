@@ -1,3 +1,6 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+
 const headers: Record<string, string> = {
 	Accept: "application/vnd.github+json",
 	...(import.meta.env.GITHUB_TOKEN && {
@@ -63,10 +66,39 @@ async function settle<T>(label: string, promise: Promise<T>) {
 	}
 }
 
-export async function getRepoStats(
+interface RawStats {
+	stars?: number;
+	downloads?: number;
+}
+
+interface CacheEntry extends RawStats {
+	expiresAt: number;
+}
+
+const CACHE_FILE = join(process.cwd(), "node_modules/.cache/github-stats.json");
+const HOUR_MS = 60 * 60 * 1000;
+const FRESH_FOR_MS = 24 * HOUR_MS;
+const RETRY_AFTER_MS = HOUR_MS;
+
+async function readCache(): Promise<Record<string, CacheEntry>> {
+	try {
+		return JSON.parse(await readFile(CACHE_FILE, "utf8"));
+	} catch {
+		return {};
+	}
+}
+
+async function writeCacheEntry(key: string, entry: CacheEntry) {
+	const cache = await readCache();
+	cache[key] = entry;
+	await mkdir(dirname(CACHE_FILE), { recursive: true });
+	await writeFile(CACHE_FILE, JSON.stringify(cache, null, "\t"));
+}
+
+async function fetchRawStats(
 	repo: string,
-	{ container = false }: { container?: boolean } = {},
-) {
+	container: boolean,
+): Promise<RawStats> {
 	const [stars, releases, pulls] = await Promise.all([
 		settle("stars", fetchStars(repo)),
 		settle("release downloads", fetchReleaseDownloads(repo)),
@@ -76,11 +108,41 @@ export async function getRepoStats(
 		releases === undefined || pulls === undefined
 			? undefined
 			: releases + pulls;
+	return { stars, downloads };
+}
+
+async function loadRawStats(key: string, repo: string, container: boolean) {
+	const cached = (await readCache())[key];
+	if (cached && Date.now() < cached.expiresAt) return cached;
+
+	const fresh = await fetchRawStats(repo, container);
+	const complete = fresh.stars !== undefined && fresh.downloads !== undefined;
+	const entry: CacheEntry = {
+		stars: fresh.stars ?? cached?.stars,
+		downloads: fresh.downloads ?? cached?.downloads,
+		expiresAt: Date.now() + (complete ? FRESH_FOR_MS : RETRY_AFTER_MS),
+	};
+	await writeCacheEntry(key, entry);
+	return entry;
+}
+
+const pending = new Map<string, Promise<RawStats>>();
+
+export async function getRepoStats(
+	repo: string,
+	{ container = false }: { container?: boolean } = {},
+) {
+	const key = `${repo}${container ? "+container" : ""}`;
+	let load = pending.get(key);
+	if (!load) {
+		load = loadRawStats(key, repo, container).finally(() =>
+			pending.delete(key),
+		);
+		pending.set(key, load);
+	}
+	const { stars, downloads } = await load;
 	return {
 		stars: stars === undefined ? undefined : formatCount(stars),
-		downloads:
-			downloads === undefined || downloads === 0
-				? undefined
-				: formatCount(downloads),
+		downloads: downloads ? formatCount(downloads) : undefined,
 	};
 }
