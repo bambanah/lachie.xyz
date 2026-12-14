@@ -1,0 +1,125 @@
+---
+import Base from "../layouts/base.astro";
+import ThemeToggle from "../components/theme-toggle.astro";
+
+const projects = [
+	{
+		name: "Deemix",
+		url: "https://github.com/bambanah/deemix",
+		what: "Maintainer of the revived Deemix monorepo: SDK, core library, web UI and Electron app.",
+		stack: "TypeScript, Vue, Express, Electron, Docker",
+		status: "OSS 1.3k ★",
+		repo: "bambanah/deemix",
+	},
+	{
+		name: "Melvin",
+		url: "https://melvin.care",
+		what: "Invoice manager for NDIS support workers.",
+		stack: "Next.js, tRPC, Prisma, Postgres, Supabase",
+		status: "LIVE",
+		repo: "bambanah/melvin",
+	},
+	{
+		name: "NSM Planner",
+		url: "https://nsm.lachie.xyz",
+		what: "Plans Norwegian Singles Method running weeks and syncs them to intervals.icu.",
+		stack: "TypeScript, Cloudflare Workers, D1, Better Auth",
+		status: "ACTIVE",
+		repo: "bambanah/nsm",
+	},
+	{
+		name: "Abigail",
+		url: "https://abigail.lachie.xyz",
+		what: "At-a-glance 'what if?' personal finance forecasts.",
+		stack: "TypeScript, React",
+		status: "WIP",
+		repo: "bambanah/abigail",
+	},
+	{
+		name: "Stardew Checklist",
+		url: "https://stardewchecklist.vercel.app/",
+		what: "Progress checklist for Stardew Valley.",
+		stack: "TypeScript",
+		status: "LIVE",
+		repo: "bambanah/stardew-checklist",
+	},
+	{
+		name: "dotfiles",
+		url: "https://github.com/bambanah/dotfiles",
+		what: "Hyprland, Neovim and kitty setup for Linux.",
+		stack: "Lua, Shell",
+		status: "ACTIVE",
+		repo: "bambanah/dotfiles",
+	},
+];
+
+const previously = [
+	{ company: "Amazon Fresh", stack: "Java, Kotlin, TypeScript, AWS" },
+	{ company: "TechnologyOne", stack: "-" },
+	{ company: "WorkingMouse", stack: "-" },
+];
+---
+
+<Base title="Lachie Hughes" description="Lachie Hughes, Engineering Lead at Propel Health AI.">
+	<h1>Lachie Hughes</h1>
+	<pre class="meta">role......Engineering Lead, <a href="https://propelhealth.ai/">Propel Health AI</a>
+based.....Brisbane, AU
+links.....<a href="https://github.com/bambanah">github</a> / <a href="https://linkedin.com/in/lachlan-underhill-7476681a0/">linkedin</a>
+theme.....[<ThemeToggle />]</pre>
+	<hr />
+	<p>I lead engineering at Propel Health AI, shipping product across TypeScript, Python and GCP. Outside work I build small, useful software for real people, and I maintain an open-source project with 1.3k stars.</p>
+
+	<h2>[1] Now</h2>
+	<p>
+		<a href="https://propelhealth.ai/">Propel Health AI</a> - Engineering Lead. Product engineering, platform and infrastructure.
+		<br />
+		<span class="small">TypeScript, Python, Next.js, FastAPI, Terraform, GCP</span>
+	</p>
+
+	<h2>[2] Projects ({projects.length})</h2>
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Name</th>
+				<th>What</th>
+				<th>Stack</th>
+				<th>Status</th>
+				<th>Src</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				projects.map((p) => (
+					<tr>
+						<td>
+							<a href={p.url}>{p.name}</a>
+						</td>
+						<td>{p.what}</td>
+						<td class="small">{p.stack}</td>
+						<td>{p.status}</td>
+						<td>
+							<a href={`https://github.com/${p.repo}`}>{p.repo}</a>
+						</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+
+	<h2>[3] Previously</h2>
+	<table class="table">
+		<tbody>
+			{
+				previously.map((job) => (
+					<tr>
+						<td>{job.company}</td>
+						<td class="small">{job.stack}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+
+	<hr />
+	<p>EOF</p>
+</Base>
