@@ -8,7 +8,7 @@ const deemixStats = await getRepoStats("bambanah/deemix", { container: true });
 
 type Project = {
 	name: string;
-	url: string;
+	url?: string;
 	what: string;
 	stack: string;
 	repo: string;
@@ -20,8 +20,7 @@ type Project = {
 const projects: Project[] = [
 	{
 		name: "Deemix",
-		url: "https://github.com/bambanah/deemix",
-		what: "Maintainer of the revived Deemix monorepo: SDK, core library, web UI and Electron app.",
+		what: "Maintainer of the revived Deemix monorepo: SDK, core library, web UI and Electron app",
 		stack: "TypeScript, Vue, Express, Electron, Docker",
 		...deemixStats,
 		repo: "bambanah/deemix",
@@ -29,7 +28,7 @@ const projects: Project[] = [
 	{
 		name: "Melvin",
 		url: "https://melvin.care",
-		what: "Invoice manager for NDIS support workers.",
+		what: "Invoice manager for NDIS support workers",
 		stack: "Next.js, tRPC, Prisma, Postgres, Supabase",
 		status: "LIVE",
 		repo: "bambanah/melvin",
@@ -37,23 +36,21 @@ const projects: Project[] = [
 	{
 		name: "NSM Planner",
 		url: "https://nsm.lachie.xyz",
-		what: "Plans Norwegian Singles Method running weeks and syncs them to intervals.icu.",
+		what: "Plans Norwegian Singles Method running weeks and syncs them to intervals.icu",
 		stack: "TypeScript, Cloudflare Workers, D1, Better Auth",
 		status: "ACTIVE",
 		repo: "bambanah/nsm",
 	},
 	{
 		name: "Stardew Checklist",
-		url: "https://stardewchecklist.vercel.app/",
-		what: "Progress checklist for Stardew Valley.",
+		what: "Progress checklist for Stardew Valley",
 		stack: "TypeScript",
 		status: "LIVE",
 		repo: "bambanah/stardew-checklist",
 	},
 	{
 		name: "dotfiles",
-		url: "https://github.com/bambanah/dotfiles",
-		what: "My personal dotfiles for linux rice & agents",
+		what: "My personal dotfiles",
 		stack: "Lua, Shell",
 		status: "ACTIVE",
 		repo: "bambanah/dotfiles",
@@ -90,11 +87,11 @@ const leader =
 
 	<main class="mx-auto max-w-180 px-4 pt-12 pb-24">
 		<p class="leading-relaxed">
-			I lead engineering at{" "}
-			<a href="https://propelhealth.ai/">Propel Health AI</a>, shipping product
-			across TypeScript, Python and GCP.
+			I was a founding engineer at{" "}
+			<a href="https://propelhealth.ai/">Propel Health AI</a> and now lead its
+			engineering team.
 		</p>
-		<p class="leading-relaxed mt-2">
+		<p class="leading-relaxed mt-4">
 			Outside work I build software for the people in my life, and maintain an
 			open-source project
 			{deemixStats.downloads && ` with ${deemixStats.downloads}+ downloads`}.
@@ -105,12 +102,38 @@ const leader =
 			{projects.map((project) => (
 				<li>
 					<div class="flex items-baseline">
-						<a href={project.url} class="font-bold">
+						<a
+							href={project.url ?? `https://github.com/${project.repo}`}
+							class="font-bold"
+						>
 							{project.name}
 						</a>
 						<span class={leader} />
-						<span class="text-sm flex gap-2">
-							{project.status}
+						<div class="text-sm flex gap-2">
+							{project.url && (
+								<a
+									class="inline-flex items-baseline gap-1 no-underline text-fg hover:text-bg"
+									href={project.url}
+								>
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										width="24"
+										height="24"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										class="size-[1em] self-center"
+									>
+										<circle cx="12" cy="12" r="10" />
+										<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+										<path d="M2 12h20" />
+									</svg>
+									LIVE
+								</a>
+							)}
 							{project.stars && (
 								<span class="inline-flex items-baseline gap-1">
 									<svg
@@ -150,10 +173,10 @@ const leader =
 									{project.downloads}
 								</span>
 							)}
-						</span>
+						</div>
 					</div>
-					<p class="mt-1 text-sm">{project.what}</p>
-					<p class="text-xs opacity-60">
+					<p class="mt-2 text-sm">{project.what}</p>
+					<p class="text-sm opacity-60 mt-1">
 						{project.stack} /{" "}
 						<a href={`https://github.com/${project.repo}`}>src</a>
 					</p>
