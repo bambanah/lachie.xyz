@@ -1,3 +1,21 @@
+@import "tailwindcss";
+
+@theme inline {
+	--color-bg: var(--bg);
+	--color-fg: var(--fg);
+	--color-link: var(--link);
+	--color-link-visited: var(--link-visited);
+	--color-hover-bg: var(--hover-bg);
+	--color-hover-fg: var(--hover-fg);
+	--color-head-bg: var(--head-bg);
+	--color-head-fg: var(--head-fg);
+}
+
+@theme {
+	--font-mono: "JetBrains Mono", ui-monospace, monospace;
+	--font-serif: "Times New Roman", Times, serif;
+}
+
 :root {
 	--bg: #ffffff;
 	--fg: #000000;
@@ -36,137 +54,12 @@
 	color-scheme: dark;
 }
 
-*,
-*::before,
-*::after {
-	box-sizing: border-box;
-	margin: 0;
-	padding: 0;
-}
-
-html,
-body {
-	background: var(--bg);
-	color: var(--fg);
-	font-family: "JetBrains Mono", ui-monospace, monospace;
-	font-size: 15px;
-	line-height: 1.5;
-	-webkit-font-smoothing: antialiased;
-}
-
-a {
-	color: var(--link);
-	text-decoration: underline;
-	text-underline-offset: 0.2em;
-}
-
-a:visited {
-	color: var(--link-visited);
-}
-
-a:hover {
-	background: var(--hover-bg);
-	color: var(--hover-fg);
-}
-
-.page {
-	min-height: 100vh;
-	padding: 32px 16px 96px;
-}
-
-.page > div {
-	max-width: 920px;
-	margin: 0 auto;
-}
-
-.page h1 {
-	font-family: "Times New Roman", Times, serif;
-	font-size: 40px;
-	font-weight: 700;
-	line-height: 1.1;
-}
-
-.page h2 {
-	font-size: 15px;
-	font-weight: 700;
-	text-transform: uppercase;
-	margin: 40px 0 8px;
-	border-bottom: 1px solid var(--fg);
-	padding-bottom: 4px;
-}
-
-.page p {
-	max-width: 64ch;
-}
-
-.page hr {
-	border: 0;
-	border-top: 1px solid var(--fg);
-	margin: 16px 0;
-}
-
-.meta {
-	font-family: inherit;
-	white-space: pre-wrap;
-	margin-top: 12px;
-}
-
-.small {
-	font-size: 0.85em;
-}
-
-.toggle {
-	font: inherit;
-	color: var(--link);
-	background: none;
-	border: 0;
-	text-decoration: underline;
-	text-underline-offset: 0.2em;
-	cursor: pointer;
-}
-
-.toggle:hover {
-	background: var(--hover-bg);
-	color: var(--hover-fg);
-}
-
-.table {
-	width: 100%;
-	border-collapse: collapse;
-}
-
-.table th,
-.table td {
-	border: 1px solid var(--fg);
-	padding: 6px 8px;
-	text-align: left;
-	vertical-align: top;
-}
-
-.table th {
-	background: var(--head-bg);
-	color: var(--head-fg);
-	font-weight: 400;
-	text-transform: uppercase;
-	font-size: 12px;
-}
-
-@media (max-width: 700px) {
-	.table thead {
-		display: none;
+@layer base {
+	html {
+		@apply bg-bg font-mono text-[15px] leading-normal text-fg antialiased;
 	}
 
-	.table tr,
-	.table td {
-		display: block;
-	}
-
-	.table td {
-		border-top: 0;
-	}
-
-	.table tr {
-		border-top: 1px solid var(--fg);
-		margin-bottom: 12px;
+	a {
+		@apply text-link underline underline-offset-[0.2em] visited:text-link-visited hover:bg-hover-bg hover:text-hover-fg;
 	}
 }
