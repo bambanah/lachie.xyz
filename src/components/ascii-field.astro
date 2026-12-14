@@ -1,0 +1,83 @@
+<pre data-ascii-field aria-hidden="true" class="absolute inset-0 m-0 overflow-hidden text-[12px] leading-[12px] text-fg/35 select-none"></pre>
+
+<script>
+	const field = document.querySelector<HTMLElement>("[data-ascii-field]")!;
+	const ramp = "     ..··::-=+*#";
+	const lineHeight = 12;
+	const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	let cols = 0;
+	let rows = 0;
+	let charWidth = 7.2;
+	let pointerX = -1e4;
+	let pointerY = -1e4;
+	let visible = true;
+	let lastFrame = 0;
+
+	const measure = () => {
+		const probe = document.createElement("span");
+		probe.textContent = "M".repeat(50);
+		field.appendChild(probe);
+		charWidth = probe.getBoundingClientRect().width / 50 || charWidth;
+		probe.remove();
+		cols = Math.ceil(field.clientWidth / charWidth);
+		rows = Math.ceil(field.clientHeight / lineHeight);
+	};
+
+	const render = (time: number) => {
+		const t = time * 0.0006;
+		const rect = field.getBoundingClientRect();
+		const rippleX = pointerX - rect.left;
+		const rippleY = pointerY - rect.top;
+
+		let text = "";
+		for (let y = 0; y < rows; y++) {
+			const ny = y / rows;
+			for (let x = 0; x < cols; x++) {
+				const nx = x / cols;
+				let v = Math.sin(nx * 7 + t * 2) + Math.sin(ny * 5 - t * 1.4) + Math.sin((nx + ny * 1.6) * 6 + t);
+				const dx = x * charWidth - rippleX;
+				const dy = y * lineHeight - rippleY;
+				const d = Math.sqrt(dx * dx + dy * dy);
+				v += 2.4 * Math.exp(-d / 140) * Math.sin(d / 12 - t * 9);
+				text += ramp[Math.max(0, Math.min(ramp.length - 1, Math.floor(((v + 3) / 6) * ramp.length)))];
+			}
+			text += "\n";
+		}
+		field.textContent = text;
+	};
+
+	const loop = (time: number) => {
+		if (visible && time - lastFrame > 33) {
+			render(time);
+			lastFrame = time;
+		}
+		requestAnimationFrame(loop);
+	};
+
+	measure();
+	addEventListener("resize", () => {
+		measure();
+		if (reduced) render(0);
+	});
+
+	if (reduced) {
+		render(0);
+	} else {
+		addEventListener("pointermove", (e) => {
+			pointerX = e.clientX;
+			pointerY = e.clientY;
+		});
+		const reset = () => {
+			pointerX = -1e4;
+			pointerY = -1e4;
+		};
+		addEventListener("pointerup", (e) => {
+			if (e.pointerType !== "mouse") reset();
+		});
+		document.documentElement.addEventListener("pointerleave", reset);
+		addEventListener("blur", reset);
+		new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(field);
+		requestAnimationFrame(loop);
+	}
+</script>
