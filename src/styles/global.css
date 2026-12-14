@@ -5,8 +5,6 @@
 	--color-fg: var(--fg);
 	--color-link: var(--link);
 	--color-link-visited: var(--link-visited);
-	--color-hover-bg: var(--hover-bg);
-	--color-hover-fg: var(--hover-fg);
 	--color-head-bg: var(--head-bg);
 	--color-head-fg: var(--head-fg);
 }
@@ -21,8 +19,6 @@
 	--fg: #000000;
 	--link: #0000ee;
 	--link-visited: #551a8b;
-	--hover-bg: #ffff00;
-	--hover-fg: #000000;
 	--head-bg: #000000;
 	--head-fg: #ffffff;
 	color-scheme: light;
@@ -34,8 +30,6 @@
 		--fg: #e8e8e3;
 		--link: #8ab4ff;
 		--link-visited: #c29bff;
-		--hover-bg: #e8e8e3;
-		--hover-fg: #111111;
 		--head-bg: #e8e8e3;
 		--head-fg: #111111;
 		color-scheme: dark;
@@ -47,8 +41,6 @@
 	--fg: #e8e8e3;
 	--link: #8ab4ff;
 	--link-visited: #c29bff;
-	--hover-bg: #e8e8e3;
-	--hover-fg: #111111;
 	--head-bg: #e8e8e3;
 	--head-fg: #111111;
 	color-scheme: dark;
@@ -56,10 +48,10 @@
 
 @layer base {
 	html {
-		@apply bg-bg font-mono text-[15px] leading-normal text-fg antialiased;
+		@apply bg-bg font-mono text-[16px] leading-normal text-fg antialiased;
 	}
 
 	a {
-		@apply text-link underline underline-offset-[0.2em] visited:text-link-visited hover:bg-hover-bg hover:text-hover-fg;
+		@apply text-link underline underline-offset-[0.2em] visited:text-link-visited hover:bg-fg hover:text-bg;
 	}
 }
