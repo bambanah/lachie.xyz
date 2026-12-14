@@ -28,14 +28,6 @@ const projects = [
 		repo: "bambanah/nsm",
 	},
 	{
-		name: "Abigail",
-		url: "https://abigail.lachie.xyz",
-		what: "At-a-glance 'what if?' personal finance forecasts.",
-		stack: "TypeScript, React",
-		status: "WIP",
-		repo: "bambanah/abigail",
-	},
-	{
 		name: "Stardew Checklist",
 		url: "https://stardewchecklist.vercel.app/",
 		what: "Progress checklist for Stardew Valley.",
@@ -46,7 +38,7 @@ const projects = [
 	{
 		name: "dotfiles",
 		url: "https://github.com/bambanah/dotfiles",
-		what: "Hyprland, Neovim and kitty setup for Linux.",
+		what: "My personal dotfiles for linux rice & agents",
 		stack: "Lua, Shell",
 		status: "ACTIVE",
 		repo: "bambanah/dotfiles",
@@ -58,47 +50,55 @@ const previously = [
 	{ company: "TechnologyOne", stack: "-" },
 	{ company: "WorkingMouse", stack: "-" },
 ];
+
+const h2 = "mt-10 mb-2 border-b border-fg pb-1 text-[15px] font-bold uppercase";
+const p = "max-w-[64ch]";
+const small = "text-[0.85em]";
+const table = "w-full border-collapse";
+const th = "border border-fg bg-head-bg px-2 py-1.5 text-left align-top text-xs font-normal text-head-fg uppercase";
+const tr = "max-[700px]:mb-3 max-[700px]:block max-[700px]:border-t max-[700px]:border-fg";
+const td = "border border-fg px-2 py-1.5 text-left align-top max-[700px]:block max-[700px]:border-t-0";
 ---
 
 <Base title="Lachie Hughes" description="Lachie Hughes, Engineering Lead at Propel Health AI.">
-	<h1>Lachie Hughes</h1>
-	<pre class="meta">role......Engineering Lead, <a href="https://propelhealth.ai/">Propel Health AI</a>
+	<h1 class="font-serif text-[40px] leading-[1.1] font-bold">Lachie Hughes</h1>
+	<pre class="mt-3 whitespace-pre-wrap">role......Engineering Lead, <a href="https://propelhealth.ai/">Propel Health AI</a>
 based.....Brisbane, AU
 links.....<a href="https://github.com/bambanah">github</a> / <a href="https://linkedin.com/in/lachlan-underhill-7476681a0/">linkedin</a>
 theme.....[<ThemeToggle />]</pre>
-	<hr />
-	<p>I lead engineering at Propel Health AI, shipping product across TypeScript, Python and GCP. Outside work I build small, useful software for real people, and I maintain an open-source project with 1.3k stars.</p>
+	<hr class="my-4" />
+	<p class={p}>I lead engineering at Propel Health AI, shipping product across TypeScript, Python and GCP. Outside work I build small, useful software for real people, and I maintain an open-source project with 1.3k stars.</p>
 
-	<h2>[1] Now</h2>
-	<p>
+	<h2 class={h2}>[1] Now</h2>
+	<p class={p}>
 		<a href="https://propelhealth.ai/">Propel Health AI</a> - Engineering Lead. Product engineering, platform and infrastructure.
 		<br />
-		<span class="small">TypeScript, Python, Next.js, FastAPI, Terraform, GCP</span>
+		<span class={small}>TypeScript, Python, Next.js, FastAPI, Terraform, GCP</span>
 	</p>
 
-	<h2>[2] Projects ({projects.length})</h2>
-	<table class="table">
-		<thead>
-			<tr>
-				<th>Name</th>
-				<th>What</th>
-				<th>Stack</th>
-				<th>Status</th>
-				<th>Src</th>
+	<h2 class={h2}>[2] Projects ({projects.length})</h2>
+	<table class={table}>
+		<thead class="max-[700px]:hidden">
+			<tr class={tr}>
+				<th class={th}>Name</th>
+				<th class={th}>What</th>
+				<th class={th}>Stack</th>
+				<th class={th}>Status</th>
+				<th class={th}>Src</th>
 			</tr>
 		</thead>
 		<tbody>
 			{
-				projects.map((p) => (
-					<tr>
-						<td>
-							<a href={p.url}>{p.name}</a>
+				projects.map((project) => (
+					<tr class={tr}>
+						<td class={td}>
+							<a href={project.url}>{project.name}</a>
 						</td>
-						<td>{p.what}</td>
-						<td class="small">{p.stack}</td>
-						<td>{p.status}</td>
-						<td>
-							<a href={`https://github.com/${p.repo}`}>{p.repo}</a>
+						<td class={td}>{project.what}</td>
+						<td class:list={[td, small]}>{project.stack}</td>
+						<td class={td}>{project.status}</td>
+						<td class={td}>
+							<a href={`https://github.com/${project.repo}`}>{project.repo}</a>
 						</td>
 					</tr>
 				))
@@ -106,20 +106,20 @@ theme.....[<ThemeToggle />]</pre>
 		</tbody>
 	</table>
 
-	<h2>[3] Previously</h2>
-	<table class="table">
+	<h2 class={h2}>[3] Previously</h2>
+	<table class={table}>
 		<tbody>
 			{
 				previously.map((job) => (
-					<tr>
-						<td>{job.company}</td>
-						<td class="small">{job.stack}</td>
+					<tr class={tr}>
+						<td class={td}>{job.company}</td>
+						<td class:list={[td, small]}>{job.stack}</td>
 					</tr>
 				))
 			}
 		</tbody>
 	</table>
 
-	<hr />
-	<p>EOF</p>
+	<hr class="my-4" />
+	<p class={p}>EOF</p>
 </Base>
