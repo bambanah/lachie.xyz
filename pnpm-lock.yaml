@@ -166,6 +166,12 @@ importers:
 
   .:
     dependencies:
+      '@fontsource/monaspace-neon':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/pt-serif':
+        specifier: 5.3.1
+        version: 5.3.1
       '@tailwindcss/vite':
         specifier: 4.3.5
         version: 4.3.5(vite@8.4.2(jiti@2.7.0)(yaml@2.9.1))
@@ -590,6 +596,12 @@ packages:
   '@eslint/plugin-kit@0.7.3':
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+
+  '@fontsource/monaspace-neon@5.3.1':
+    resolution: {integrity: sha512-hAXa4sNc/E7x211xPB1TaOGUn15CTzGH4aLa2Q0KpnjLRHqxZEZHXaXoRthcLAlVCb/gdQcKbcvRdTWhSz2fmw==}
+
+  '@fontsource/pt-serif@5.3.1':
+    resolution: {integrity: sha512-WHWFBg0mjGgXO/bhlkWl00CEhB+fCnbp7Jf9mWNiOW82uywFhhTtAkUH7S3lIyMPW+SUdvSp1BtFP3gsrZevpQ==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2903,6 +2915,10 @@ snapshots:
     dependencies:
       '@eslint/core': 1.2.1
       levn: 0.4.1
+
+  '@fontsource/monaspace-neon@5.3.1': {}
+
+  '@fontsource/pt-serif@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
